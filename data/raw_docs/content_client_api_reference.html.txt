@@ -1,0 +1,46 @@
+# API Reference#
+
+Send a raw request to WhatsApp Cloud API.
+
+* Use this method if you want to send a request that is not yet supported by pywa.
+* Every request will automatically include theAuthorizationandContent-Typeheaders. you can override them by passing them inkwargs(headers={…}).
+
+Use this method if you want to send a request that is not yet supported by pywa.
+
+Every request will automatically include theAuthorizationandContent-Typeheaders. you can override them by passing them inkwargs(headers={…}).
+`Authorization``Content-Type``kwargs`
+* method(str) – The HTTP method to use (e.g.POST,GET, etc.).
+* endpoint(str) – The endpoint to send the message to (e.g./{phone_id}/messages/).
+* log_kwargs(bool) – Whether to log the kwargs or not (in debug mode).
+* **kwargs– Additional arguments to send with the request (e.g.json={...},headers={...}).
+
+method(str) – The HTTP method to use (e.g.POST,GET, etc.).
+`POST``GET`
+endpoint(str) – The endpoint to send the message to (e.g./{phone_id}/messages/).
+`/{phone_id}/messages/`
+log_kwargs(bool) – Whether to log the kwargs or not (in debug mode).
+
+**kwargs– Additional arguments to send with the request (e.g.json={...},headers={...}).
+`json={...}, headers={...}`
+Any
+
+Example
+
+```
+>>> wa = WhatsApp(...)
+>>> wa.api.send_raw_request(
+..   method="POST",
+..   endpoint="/{phone_id}/messages",
+..   json={"to": "1234567890", "type": "text", "text": {"body": "Hello, World!"}}
+.. )
+{
+    'messaging_product': 'whatsapp',
+    'contacts': [{'input': '1234567890', 'wa_id': '1234567890'}],
+    'messages': [{'id': 'wamid.XXXXXXXXXXXXXXXX=='}]
+}
+
+```
+
+The response from the WhatsApp Cloud API.
+
+Any

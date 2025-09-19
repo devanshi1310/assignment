@@ -1,0 +1,39 @@
+{
+  "id": "chatcmpl-CHcFcHS0sUtVAcfpoA95DMk6mzTab",
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+        "content": "Based on the PyWA documentation,\n- Install server extra: pip install \"pywa[fastapi]\" or \"pywa[flask]\".\n- Pass your FastAPI/Flask app via server, set callback_url and verify_token; PyWA auto-exposes and verifies the webhook.\n- Register handlers (e.g., on_message/on_callback_button). Use the same callback URL and verify token in Meta (App > WhatsApp > Webhooks), and make the URL public.\n\nfrom fastapi import FastAPI\nfrom pywa import WhatsApp, filters, types\napp = FastAPI()\nwa = WhatsApp(phone_id=..., token=\"...\", server=app, callback_url=\"https://yourdomain.com\", verify_token=\"xyz\", app_id=..., app_secret=\"...\")\n@wa.on_message(filters.text)\ndef on_msg(_, msg: types.Message): msg.reply_text(\"Got it\")",
+        "refusal": null,
+        "role": "assistant",
+        "annotations": [],
+        "audio": null,
+        "function_call": null,
+        "tool_calls": null
+      }
+    }
+  ],
+  "created": 1758314648,
+  "model": "gpt-5-2025-08-07",
+  "object": "chat.completion",
+  "service_tier": "default",
+  "system_fingerprint": null,
+  "usage": {
+    "completion_tokens": 1341,
+    "prompt_tokens": 2915,
+    "total_tokens": 4256,
+    "completion_tokens_details": {
+      "accepted_prediction_tokens": 0,
+      "audio_tokens": 0,
+      "reasoning_tokens": 1152,
+      "rejected_prediction_tokens": 0
+    },
+    "prompt_tokens_details": {
+      "audio_tokens": 0,
+      "cached_tokens": 2816
+    }
+  }
+}

@@ -1,0 +1,578 @@
+# Handler Decorators#
+
+Decorator to register a function as a callback for incomingMessage.
+`Message`
+* Shortcut foradd_handlers()with aMessageHandler.
+
+Shortcut foradd_handlers()with aMessageHandler.
+`add_handlers()``MessageHandler`
+Example
+
+```
+>>> from pywa import WhatsApp, types, filters
+>>> wa = WhatsApp(...)
+>>> @wa.on_message(filters.matches("Hello", "Hi", ignore_case=True))
+... def hello_handler(_: WhatsApp, msg: types.Message):
+...     msg.react("👋")
+...     msg.reply_text(text="Hello from PyWa!", quote=True)
+
+```
+
+* filters(Filter) – Filters to apply to the incoming messages.
+* priority(int) – The priority of the handler (default:0).
+
+filters(Filter) – Filters to apply to the incoming messages.
+
+priority(int) – The priority of the handler (default:0).
+`0`
+Callable[[_MessageCallback], _MessageCallback] | _MessageCallback
+
+Decorator to register a function as a callback for incomingCallbackButton(when a user clicks on aButtonorQuickReplyButton).
+`CallbackButton``Button``QuickReplyButton`
+* Shortcut foradd_handlers()with aCallbackButtonHandler.
+
+Shortcut foradd_handlers()with aCallbackButtonHandler.
+`add_handlers()``CallbackButtonHandler`
+Example
+
+```
+>>> from pywa import WhatsApp, types, filters
+>>> wa = WhatsApp(...)
+>>> @wa.on_callback_button(filters.matches("help"))
+... def help_handler(_: WhatsApp, btn: types.CallbackButton):
+...     btn.reply_text(text="What can I help you with?")
+
+```
+
+* filters(Filter) – Filters to apply to the incoming callback button presses.
+* factory(type[CallbackData]|None) – TheCallbackDatasubclass to use to construct the callback data.
+* priority(int) – The priority of the handler (default:0).
+
+filters(Filter) – Filters to apply to the incoming callback button presses.
+
+factory(type[CallbackData]|None) – TheCallbackDatasubclass to use to construct the callback data.
+`CallbackData`
+priority(int) – The priority of the handler (default:0).
+`0`
+Callable[[_CallbackButtonCallback], _CallbackButtonCallback] | _CallbackButtonCallback
+
+Decorator to register a function as a callback for incomingCallbackSelection(when a user selects anSectionRowfrom aSectionList.).
+`CallbackSelection``SectionRow``SectionList`
+* Shortcut foradd_handlers()with aCallbackSelectionHandler.
+
+Shortcut foradd_handlers()with aCallbackSelectionHandler.
+`add_handlers()``CallbackSelectionHandler`
+Example
+
+```
+>>> from pywa import WhatsApp, types, filters
+>>> wa = WhatsApp(...)
+>>> @wa.on_callback_selection(filters.startswith("id:"))
+... def id_handler(_: WhatsApp, sel: types.CallbackSelection):
+...     sel.reply_text(text=f"Your ID is {sel.data.split(':', 1)[1]}")
+
+```
+
+* filters(Filter) – Filters to apply to the incoming callback selections.
+* factory(type[CallbackData]|None) – TheCallbackDatasubclass to use to construct the callback data.
+* priority(int) – The priority of the handler (default:0).
+
+filters(Filter) – Filters to apply to the incoming callback selections.
+
+factory(type[CallbackData]|None) – TheCallbackDatasubclass to use to construct the callback data.
+`CallbackData`
+priority(int) – The priority of the handler (default:0).
+`0`
+Callable[[_CallbackSelectionCallback], _CallbackSelectionCallback] | _CallbackSelectionCallback
+
+Decorator to register a function as a callback forFlowCompletionupdates (FlowButtonis completed).
+`FlowCompletion``FlowButton`
+* Shortcut foradd_handlers()with aFlowCompletionHandler.
+
+Shortcut foradd_handlers()with aFlowCompletionHandler.
+`add_handlers()``FlowCompletionHandler`
+Example
+
+```
+>>> from pywa import WhatsApp, types
+>>> wa = WhatsApp(...)
+>>> @wa.on_flow_completion
+... def flow_handler(client: WhatsApp, flow: types.FlowCompletion):
+...     print(f"Flow {flow.token} just got completed!. Flow data: {flow.response}")
+
+```
+
+* filters(Filter) – Filters to apply to the incoming flow completion.
+* priority(int) – The priority of the handler (default:0).
+
+filters(Filter) – Filters to apply to the incoming flow completion.
+
+priority(int) – The priority of the handler (default:0).
+`0`
+Callable[[_FlowCompletionCallback], _FlowCompletionCallback] | _FlowCompletionCallback
+
+Decorator to register a function to handle and respond to incomingFlowRequest(when a user interacts with a flow. e.g. triggerDataExchangeActionor navigates to a screen in a flow).
+`FlowRequest``DataExchangeAction`
+* Shortcut foradd_handlers()with aFlowRequestHandler.
+
+Shortcut foradd_handlers()with aFlowRequestHandler.
+`add_handlers()``FlowRequestHandler`
+Example
+
+```
+>>> from pywa import WhatsApp, types
+>>> wa = WhatsApp(business_private_key='...', ...)
+>>> @wa.on_flow_request('/feedback_flow')
+... def feedback_flow_handler(_: WhatsApp, req: FlowRequest) -> FlowResponse:
+...     ...
+
+```
+
+```
+>>> @feedback_flow_handler.on(types.FlowRequestActionType.DATA_EXCHANGE, screen="SURVEY")
+... def survey_data_handler(_: WhatsApp, req: FlowRequest):
+...     ...
+
+```
+
+* endpoint(str) – The endpoint to listen to (The endpoint uri you set to the flow. e.g/feedback_flow).
+* acknowledge_errors(bool) – Whether to acknowledge errors (The return value of the callback will be ignored, and
+pywa will acknowledge the error automatically).
+* private_key(str|None) – The private key to use to decrypt the requests (Override the globalbusiness_private_key).
+* private_key_password(str|None) – The password to use to decrypt the private key (Override the globalbusiness_private_key_password).
+* request_decryptor(utils.FlowRequestDecryptor|None) – The function to use to decrypt the requests (Override the globalflows_request_decryptor)
+* response_encryptor(utils.FlowResponseEncryptor|None) – The function to use to encrypt the responses (Override the globalflows_response_encryptor)
+
+endpoint(str) – The endpoint to listen to (The endpoint uri you set to the flow. e.g/feedback_flow).
+`/feedback_flow`
+acknowledge_errors(bool) – Whether to acknowledge errors (The return value of the callback will be ignored, and
+pywa will acknowledge the error automatically).
+
+private_key(str|None) – The private key to use to decrypt the requests (Override the globalbusiness_private_key).
+`business_private_key`
+private_key_password(str|None) – The password to use to decrypt the private key (Override the globalbusiness_private_key_password).
+`business_private_key_password`
+request_decryptor(utils.FlowRequestDecryptor|None) – The function to use to decrypt the requests (Override the globalflows_request_decryptor)
+`flows_request_decryptor`
+response_encryptor(utils.FlowResponseEncryptor|None) – The function to use to encrypt the responses (Override the globalflows_response_encryptor)
+`flows_response_encryptor`
+Callable[[_FlowRequestHandlerT],FlowRequestCallbackWrapper|FlowRequestHandler]
+
+Decorator to register a function as a callback for incomingMessageStatus(when a message status changes, e.g.sent,delivered,read,failed).
+`MessageStatus``sent``delivered``read``failed`
+* Shortcut foradd_handlers()with aMessageStatusHandler.
+
+Shortcut foradd_handlers()with aMessageStatusHandler.
+`add_handlers()``MessageStatusHandler`
+DO NOT USE THIS HANDLER WITHOUT FILTERS TO SEND MESSAGES, IT WILL CAUSE AN INFINITE LOOP!
+
+Example
+
+```
+>>> from pywa import WhatsApp, types, filters
+>>> wa = WhatsApp(...)
+>>> @wa.on_message_status(filters.failed)
+... def delivered_handler(client: WhatsApp, status: types.MessageStatus):
+...     print(f"Message {status.id} failed to send to {status.from_user.wa_id}: {status.error.message})
+
+```
+
+* filters(Filter) – Filters to apply to the incoming message status changes.
+* factory(type[CallbackData]|None) – TheCallbackDatasubclass to use to construct thetrackerdata.
+* priority(int) – The priority of the handler (default:0).
+
+filters(Filter) – Filters to apply to the incoming message status changes.
+
+factory(type[CallbackData]|None) – TheCallbackDatasubclass to use to construct thetrackerdata.
+`CallbackData``tracker`
+priority(int) – The priority of the handler (default:0).
+`0`
+Callable[[_MessageStatusCallback], _MessageStatusCallback] | _MessageStatusCallback
+
+Decorator to register a function as a callback for incomingChatOpened(when a user opens a chat with the business).
+`ChatOpened`
+* Shortcut foradd_handlers()with aChatOpenedHandler.
+
+Shortcut foradd_handlers()with aChatOpenedHandler.
+`add_handlers()``ChatOpenedHandler`
+Example
+
+```
+>>> from pywa import WhatsApp, types
+>>> wa = WhatsApp(...)
+>>> @wa.on_chat_opened
+... def chat_opened_handler(client: WhatsApp, chat_opened: types.ChatOpened):
+...     print(f"The user {chat_opened.from_user.wa_id} just opened a chat with us!")
+
+```
+
+* filters(Filter) – Filters to apply to the incoming chat opened events.
+* priority(int) – The priority of the handler (default:0).
+
+filters(Filter) – Filters to apply to the incoming chat opened events.
+
+priority(int) – The priority of the handler (default:0).
+`0`
+Callable[[_ChatOpenedCallback], _ChatOpenedCallback] | _ChatOpenedCallback
+
+Decorator to register a function as a callback for incomingPhoneNumberChange(when a user changes their phone number).
+`PhoneNumberChange`
+* Shortcut foradd_handlers()with aPhoneNumberChangeHandler.
+
+Shortcut foradd_handlers()with aPhoneNumberChangeHandler.
+`add_handlers()``PhoneNumberChangeHandler`
+Example
+
+```
+>>> from pywa import WhatsApp, types
+>>> wa = WhatsApp(...)
+>>> @wa.on_phone_number_change
+... def phone_number_change_handler(client: WhatsApp, phone_number_change: types.PhoneNumberChange):
+...     print(f"The user {phone_number_change.from_user.wa_id} just changed their phone number to {phone_number_change.new_phone_number}!")
+
+```
+
+* filters(Filter) – Filters to apply to the incoming phone number change events.
+* priority(int) – The priority of the handler (default:0).
+
+filters(Filter) – Filters to apply to the incoming phone number change events.
+
+priority(int) – The priority of the handler (default:0).
+`0`
+Callable[[_PhoneNumberChangeCallback], _PhoneNumberChangeCallback] | _PhoneNumberChangeCallback
+
+Decorator to register a function as a callback for incomingIdentityChange(when a user changes their identity).
+`IdentityChange`
+* Shortcut foradd_handlers()with aIdentityChangeHandler.
+
+Shortcut foradd_handlers()with aIdentityChangeHandler.
+`add_handlers()``IdentityChangeHandler`
+Example
+
+```
+>>> from pywa import WhatsApp, types
+>>> wa = WhatsApp(...)
+>>> @wa.on_identity_change
+... def identity_change_handler(client: WhatsApp, identity_change: types.IdentityChange):
+...     print(f"The user {identity_change.from_user.wa_id} just changed their identity!: {identity_change.body}")
+
+```
+
+* filters(Filter) – Filters to apply to the incoming identity change events.
+* priority(int) – The priority of the handler (default:0).
+
+filters(Filter) – Filters to apply to the incoming identity change events.
+
+priority(int) – The priority of the handler (default:0).
+`0`
+Callable[[_IdentityChangeCallback], _IdentityChangeCallback] | _IdentityChangeCallback
+
+Decorator to register a function as a callback forCallConnectupdates (incoming/outgoing call).
+`CallConnect`
+* Shortcut foradd_handlers()with aCallConnectHandler.
+
+Shortcut foradd_handlers()with aCallConnectHandler.
+`add_handlers()``CallConnectHandler`
+Example
+
+```
+>>> from pywa import WhatsApp, types
+>>> wa = WhatsApp(...)
+>>> @wa.on_call_connect
+... def incoming_call_handler(client: WhatsApp, call: types.CallConnect):
+...     print(f"You getting an incoming call from {call.from_user.name}")
+...     call.accept()
+
+```
+
+* filters(Filter) – Filters to apply to the incoming call connect.
+* priority(int) – The priority of the handler (default:0).
+
+filters(Filter) – Filters to apply to the incoming call connect.
+
+priority(int) – The priority of the handler (default:0).
+`0`
+Callable[[_CallConnectCallback], _CallConnectCallback] | _CallConnectCallback
+
+Decorator to register a function as a callback forCallTerminateupdates (when a call is ended).
+`CallTerminate`
+* Shortcut foradd_handlers()with aCallTerminateHandler.
+
+Shortcut foradd_handlers()with aCallTerminateHandler.
+`add_handlers()``CallTerminateHandler`
+Example
+
+```
+>>> from pywa import WhatsApp, types
+>>> wa = WhatsApp(...)
+>>> @wa.on_call_terminate
+... def on_hangup(client: WhatsApp, call: types.CallTerminate):
+...     print(f"The call {call.from_user.name} is terminated")
+
+```
+
+* filters(Filter) – Filters to apply to the incoming call terminate.
+* priority(int) – The priority of the handler (default:0).
+
+filters(Filter) – Filters to apply to the incoming call terminate.
+
+priority(int) – The priority of the handler (default:0).
+`0`
+Callable[[_CallTerminateCallback], _CallTerminateCallback] | _CallTerminateCallback
+
+Decorator to register a function as a callback forCallStatusupdates (when a call status changes, e.g.ringing,accepted,rejected, etc.).
+`CallStatus``ringing``accepted``rejected`
+* Shortcut foradd_handlers()with aCallStatusHandler.
+
+Shortcut foradd_handlers()with aCallStatusHandler.
+`add_handlers()``CallStatusHandler`
+Example
+
+```
+>>> from pywa import WhatsApp, types
+>>> wa = WhatsApp(...)
+>>> @wa.on_call_status
+... def on_status(client: WhatsApp, call: types.CallStatus):
+...     print(f"The call with {call.from_user.name} is {call.status}")
+
+```
+
+* filters(Filter) – Filters to apply to the incoming call status.
+* factory(type[CallbackData]|None) – The constructor to use to construct the callback data.
+* priority(int) – The priority of the handler (default:0).
+
+filters(Filter) – Filters to apply to the incoming call status.
+
+factory(type[CallbackData]|None) – The constructor to use to construct the callback data.
+
+priority(int) – The priority of the handler (default:0).
+`0`
+Callable[[_CallStatusCallback], _CallStatusCallback] | _CallStatusCallback
+
+Decorator to register a function as a callback forCallPermissionUpdateupdates (when the user accepts or rejects theCallPermissionRequestButton).
+`CallPermissionUpdate``CallPermissionRequestButton`
+* Shortcut foradd_handlers()with aCallPermissionUpdateHandler.
+
+Shortcut foradd_handlers()with aCallPermissionUpdateHandler.
+`add_handlers()``CallPermissionUpdateHandler`
+Example
+
+```
+>>> from pywa import WhatsApp, types
+>>> wa = WhatsApp(...)
+>>> @wa.on_call_permission_update
+... def call_permission_handler(client: WhatsApp, update: types.CallPermissionUpdate):
+...     if update: # Use boolean context to check if the call permission is granted
+...         update.reply("We will now be able to call you!")
+...         update.call(...)
+
+```
+
+* filters(Filter) – Filters to apply to the incoming call permission updates.
+* priority(int) – The priority of the handler (default:0).
+
+filters(Filter) – Filters to apply to the incoming call permission updates.
+
+priority(int) – The priority of the handler (default:0).
+`0`
+Callable[[_CallPermissionUpdateCallback], _CallPermissionUpdateCallback] | _CallPermissionUpdateCallback
+
+Decorator to register a function as a callback forUserMarketingPreferencesupdates (User wants to stop or resume receiving marketingTemplate‘s).
+`UserMarketingPreferences``Template`
+* Shortcut foradd_handlers()with aUserMarketingPreferencesHandler.
+
+Shortcut foradd_handlers()with aUserMarketingPreferencesHandler.
+`add_handlers()``UserMarketingPreferencesHandler`
+Example
+
+```
+>>> from pywa import WhatsApp, types
+>>> wa = WhatsApp(...)
+>>> @wa.on_user_marketing_preferences
+... def user_marketing_preferences_handler(client: WhatsApp, prefs: types.UserMarketingPreferences):
+...     if not prefs: # use boolean context to check if the user wants to stop receiving marketing messages
+...         print(f"The user {prefs.from_user.wa_id} wants to stop receiving marketing messages.")
+
+```
+
+* filters(Filter) – Filters to apply to the incoming user marketing preferences updates.
+* priority(int) – The priority of the handler (default:0).
+
+filters(Filter) – Filters to apply to the incoming user marketing preferences updates.
+
+priority(int) – The priority of the handler (default:0).
+`0`
+Callable[[_UserMarketingPreferencesCallback], _UserMarketingPreferencesCallback] | _UserMarketingPreferencesCallback
+
+Decorator to register a function as a callback forTemplateStatusUpdateupdates (Template status changed, e.g.approved,rejected, etc.).
+`TemplateStatusUpdate``approved``rejected`
+* Shortcut foradd_handlers()with aTemplateStatusUpdateHandler.
+
+Shortcut foradd_handlers()with aTemplateStatusUpdateHandler.
+`add_handlers()``TemplateStatusUpdateHandler`
+Example
+
+```
+>>> from pywa import WhatsApp, types, filters
+>>> wa = WhatsApp(...)
+>>> @wa.on_template_status_update
+... def approved_handler(client: WhatsApp, update: types.TemplateStatusUpdate):
+...     print(f"Template {update.template_name} just got {update.new_status}!")
+
+```
+
+* filters(Filter) – Filters to apply to the incoming template status changes.
+* priority(int) – The priority of the handler (default:0).
+
+filters(Filter) – Filters to apply to the incoming template status changes.
+
+priority(int) – The priority of the handler (default:0).
+`0`
+Callable[[_TemplateStatusUpdateCallback], _TemplateStatusUpdateCallback] | _TemplateStatusUpdateCallback
+
+Decorator to register a function as a callback fortemplatesCategoryUpdateupdates (Template category changed, e.g. fromUTILITYtoMARKETING).
+`templatesCategoryUpdate``UTILITY``MARKETING`
+* Shortcut foradd_handlers()with aTemplateCategoryUpdateHandler.
+
+Shortcut foradd_handlers()with aTemplateCategoryUpdateHandler.
+`add_handlers()``TemplateCategoryUpdateHandler`
+Example
+
+```
+>>> from pywa import WhatsApp, types, filters
+>>> wa = WhatsApp(...)
+>>> @wa.on_template_category_update
+... def category_update_handler(client: WhatsApp, update: types.TemplateCategoryUpdate):
+...     print(f"Template {update.template_name} category changed from {update.previous_category} to {update.new_category}!")
+
+```
+
+* filters(Filter) – Filters to apply to the incoming template category changes.
+* priority(int) – The priority of the handler (default:0).
+
+filters(Filter) – Filters to apply to the incoming template category changes.
+
+priority(int) – The priority of the handler (default:0).
+`0`
+Callable[[_TemplateCategoryUpdateCallback], _TemplateCategoryUpdateCallback] | _TemplateCategoryUpdateCallback
+
+Decorator to register a function as a callback forTemplateQualityUpdateupdates (Template quality changed).
+`TemplateQualityUpdate`
+* Shortcut foradd_handlers()with aTemplateQualityUpdateHandler.
+
+Shortcut foradd_handlers()with aTemplateQualityUpdateHandler.
+`add_handlers()``TemplateQualityUpdateHandler`
+Example
+
+```
+>>> from pywa import WhatsApp, types, filters
+>>> wa = WhatsApp(...)
+>>> @wa.on_template_quality_update
+... def quality_update_handler(client: WhatsApp, update: types.TemplateQualityUpdate):
+...     print(f"Template {update.template_name} quality changed to {update.new_quality_score}!")
+
+```
+
+* filters(Filter) – Filters to apply to the incoming template quality changes.
+* priority(int) – The priority of the handler (default:0).
+
+filters(Filter) – Filters to apply to the incoming template quality changes.
+
+priority(int) – The priority of the handler (default:0).
+`0`
+Callable[[_TemplateQualityUpdateCallback], _TemplateQualityUpdateCallback] | _TemplateQualityUpdateCallback
+
+Decorator to register a function as a callback forpywa.types.templates.TemplateComponentsUpdateupdates (Template components changed).
+`pywa.types.templates.TemplateComponentsUpdate`
+* Shortcut foradd_handlers()with aTemplateComponentsUpdateHandler.
+
+Shortcut foradd_handlers()with aTemplateComponentsUpdateHandler.
+`add_handlers()``TemplateComponentsUpdateHandler`
+Example
+
+```
+>>> from pywa import WhatsApp, types, filters
+>>> wa = WhatsApp(...)
+>>> @wa.on_template_components_update
+... def components_update_handler(client: WhatsApp, update: types.TemplateComponentsUpdate):
+...     print(f"Template {update.template_name} components updated!")
+
+```
+
+* filters(Filter) – Filters to apply to the incoming template components changes.
+* priority(int) – The priority of the handler (default:0).
+
+filters(Filter) – Filters to apply to the incoming template components changes.
+
+priority(int) – The priority of the handler (default:0).
+`0`
+Callable[[_TemplateComponentsUpdateCallback], _TemplateComponentsUpdateCallback] | _TemplateComponentsUpdateCallback
+
+Decorator to register a function as a callback for raw updates (dict).
+`dict`
+* This callback is called forEVERYupdate received from WhatsApp, even if it’s not sent to the client phone number.
+* Shortcut foradd_handlers()with aRawUpdateHandler.
+
+This callback is called forEVERYupdate received from WhatsApp, even if it’s not sent to the client phone number.
+
+Shortcut foradd_handlers()with aRawUpdateHandler.
+`add_handlers()``RawUpdateHandler`
+Example
+
+```
+>>> wa = WhatsApp(...)
+>>> @wa.on_raw_update
+... def raw_update_handler(_: WhatsApp, update: dict):
+...     print(update)
+
+```
+
+* filters(Filter) – Filters to apply to the incoming updates.
+* priority(int) – The priority of the handler (default:0).
+
+filters(Filter) – Filters to apply to the incoming updates.
+
+priority(int) – The priority of the handler (default:0).
+`0`
+Callable[[_RawUpdateCallback], _RawUpdateCallback] | _RawUpdateCallback
+
+Remove callbacks programmatically (not flow callbacks).
+
+Example
+
+```
+>>> from pywa.handlers import MessageHandler, CallbackButtonHandler
+>>> from pywa import filters as fil
+>>> wa = WhatsApp(...)
+>>> @wa.on_message(fil.text)
+... def message_handler(_: WhatsApp, msg: Message): print(msg)
+>>> wa.remove_callbacks(message_handler)
+
+```
+
+callbacks(Callable[[WhatsApp,Any],Any]) – The callbacks to remove.
+
+Load handlers from modules.
+
+Example
+
+```
+1from pywa import WhatsApp, types, filters as fil
+2
+3@WhatsApp.on_message(fil.text)
+4def on_text_message(wa: WhatsApp, msg: types.Message):
+5    ...
+6
+7@WhatsApp.on_callback_button
+8def on_callback_button(wa: WhatsApp, msg: types.CallbackButton):
+9    ...
+
+```
+
+```
+1from pywa import WhatsApp
+2from . import my_handlers
+3
+4wa = WhatsApp(..., handlers_modules=[my_handlers])
+
+```

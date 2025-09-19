@@ -1,0 +1,193 @@
+{
+  "scrape_info": {
+    "date": "2025-09-19T19:19:33.708112",
+    "base_url": "https://pywa.readthedocs.io/en/latest/",
+    "target": "PyWA Documentation"
+  },
+  "documents": {
+    "index.txt": {
+      "title": "📄 Quick Documentation Index",
+      "url": "https://pywa.readthedocs.io/en/latest",
+      "selector_used": "article {}",
+      "headers": [
+        {
+          "level": 1,
+          "text": "📄Quick Documentation Index#"
+        },
+        {
+          "level": 1,
+          "text": "⚡Why PyWa?#"
+        },
+        {
+          "level": 1,
+          "text": "👨‍💻How to Use#"
+        },
+        {
+          "level": 1,
+          "text": "🎛Installation#"
+        },
+        {
+          "level": 1,
+          "text": "💾Requirements#"
+        },
+        {
+          "level": 1,
+          "text": "📖Setup and Usage#"
+        },
+        {
+          "level": 1,
+          "text": "⚖️License#"
+        },
+        {
+          "level": 1,
+          "text": "🔱Contributing#"
+        },
+        {
+          "level": 1,
+          "text": "🗣Community#"
+        },
+        {
+          "level": 1,
+          "text": "📝Changelog#"
+        },
+        {
+          "level": 2,
+          "text": "3.0.0 (2025-08-22)Latest#"
+        },
+        {
+          "level": 2,
+          "text": "🔗Contents#"
+        }
+      ],
+      "structure_type": "rst",
+      "extraction_date": "2025-09-19T19:19:34.403323",
+      "content_length": 92076,
+      "local_file": "data/raw_docs/index.txt",
+      "filename": "index.txt",
+      "processed_file": "data/processed_docs/processed_index.txt",
+      "num_chunks": 1,
+      "processing_date": "2025-09-19T19:19:36.027324"
+    },
+    "content_getting-started.html.txt": {
+      "title": "⚙️ Get Started",
+      "url": "https://pywa.readthedocs.io/en/latest/content/getting-started.html",
+      "selector_used": "article {}",
+      "headers": [
+        {
+          "level": 1,
+          "text": "⚙️ Get Started#"
+        },
+        {
+          "level": 2,
+          "text": "⬇️ Installation#"
+        },
+        {
+          "level": 2,
+          "text": "Create a WhatsApp Application#"
+        },
+        {
+          "level": 2,
+          "text": "Setup the App#"
+        },
+        {
+          "level": 2,
+          "text": "Send a Message#"
+        },
+        {
+          "level": 2,
+          "text": "Quick Start#"
+        }
+      ],
+      "structure_type": "rst",
+      "extraction_date": "2025-09-19T19:19:34.654412",
+      "content_length": 4528,
+      "local_file": "data/raw_docs/content_getting-started.html.txt",
+      "filename": "content_getting-started.html.txt",
+      "processed_file": "data/processed_docs/processed_content_getting-started.html.txt",
+      "num_chunks": 1,
+      "processing_date": "2025-09-19T19:19:36.028343"
+    },
+    "content_client_api_reference.html.txt": {
+      "title": "API Reference",
+      "url": "https://pywa.readthedocs.io/en/latest/content/client/api_reference.html",
+      "selector_used": "article {}",
+      "headers": [
+        {
+          "level": 1,
+          "text": "API Reference#"
+        }
+      ],
+      "structure_type": "rst",
+      "extraction_date": "2025-09-19T19:19:34.954922",
+      "content_length": 1646,
+      "local_file": "data/raw_docs/content_client_api_reference.html.txt",
+      "filename": "content_client_api_reference.html.txt",
+      "processed_file": "data/processed_docs/processed_content_client_api_reference.html.txt",
+      "num_chunks": 1,
+      "processing_date": "2025-09-19T19:19:36.028585"
+    },
+    "content_client_client_reference.html.txt": {
+      "title": "Client Reference",
+      "url": "https://pywa.readthedocs.io/en/latest/content/client/client_reference.html",
+      "selector_used": "article {}",
+      "headers": [
+        {
+          "level": 1,
+          "text": "Client Reference#"
+        }
+      ],
+      "structure_type": "rst",
+      "extraction_date": "2025-09-19T19:19:35.434294",
+      "content_length": 108073,
+      "local_file": "data/raw_docs/content_client_client_reference.html.txt",
+      "filename": "content_client_client_reference.html.txt",
+      "processed_file": "data/processed_docs/processed_content_client_client_reference.html.txt",
+      "num_chunks": 1,
+      "processing_date": "2025-09-19T19:19:36.032023"
+    },
+    "content_handlers_handler_decorators.html.txt": {
+      "title": "Handler Decorators",
+      "url": "https://pywa.readthedocs.io/en/latest/content/handlers/handler_decorators.html",
+      "selector_used": "article {}",
+      "headers": [
+        {
+          "level": 1,
+          "text": "Handler Decorators#"
+        }
+      ],
+      "structure_type": "rst",
+      "extraction_date": "2025-09-19T19:19:35.774810",
+      "content_length": 21796,
+      "local_file": "data/raw_docs/content_handlers_handler_decorators.html.txt",
+      "filename": "content_handlers_handler_decorators.html.txt",
+      "processed_file": "data/processed_docs/processed_content_handlers_handler_decorators.html.txt",
+      "num_chunks": 1,
+      "processing_date": "2025-09-19T19:19:36.033672"
+    },
+    "content_handlers_handler_objects.html.txt": {
+      "title": "Handler Objects",
+      "url": "https://pywa.readthedocs.io/en/latest/content/handlers/handler_objects.html",
+      "selector_used": "article {}",
+      "headers": [
+        {
+          "level": 1,
+          "text": "Handler Objects#"
+        }
+      ],
+      "structure_type": "rst",
+      "extraction_date": "2025-09-19T19:19:36.022894",
+      "content_length": 23690,
+      "local_file": "data/raw_docs/content_handlers_handler_objects.html.txt",
+      "filename": "content_handlers_handler_objects.html.txt",
+      "processed_file": "data/processed_docs/processed_content_handlers_handler_objects.html.txt",
+      "num_chunks": 1,
+      "processing_date": "2025-09-19T19:19:36.034628"
+    }
+  },
+  "processing_info": {
+    "last_processed": "2025-09-19T19:19:36.034826",
+    "total_documents": 6,
+    "successful": 6,
+    "failed": 0
+  }
+}
